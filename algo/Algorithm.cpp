@@ -2,7 +2,6 @@
 #include "Algorithm.h"
 #include <sstream>
 
-// Calculate maximum value in each sliding window
 vector<int> Algorithm::findMaximum(const SlidingWindow& window)
 {
     vector<int> result;
@@ -38,7 +37,6 @@ vector<int> Algorithm::findMaximum(const SlidingWindow& window)
     return result;
 }
 
-// Record all Monotonic Deque operations
 vector<string> Algorithm::getVisualizationSteps(
     const SlidingWindow& window)
 {
@@ -58,7 +56,6 @@ vector<string> Algorithm::getVisualizationSteps(
         step << "Processing element: " << numbers[i]
             << " (Index " << i << ")\n";
 
-        // Remove indices outside the current window
         while (!dq.isEmpty() && dq.getFront() <= i - k)
         {
             step << "Removed expired element: "
@@ -67,7 +64,6 @@ vector<string> Algorithm::getVisualizationSteps(
             dq.popFront();
         }
 
-        // Remove smaller elements from the back
         while (!dq.isEmpty() &&
             numbers[dq.getBack()] <= numbers[i])
         {
@@ -76,13 +72,10 @@ vector<string> Algorithm::getVisualizationSteps(
 
             dq.popBack();
         }
-
-        // Add current index
         dq.pushBack(i);
 
         step << "Added element: " << numbers[i] << "\n";
 
-        // Display current Deque
         step << "Deque: Front -> ";
 
         for (int j = 0; j < dq.getSize(); j++)
@@ -96,8 +89,7 @@ vector<string> Algorithm::getVisualizationSteps(
         }
 
         step << " <- Back\n";
-
-        // Display current maximum
+        
         if (i >= k - 1)
         {
             step << "Window Maximum: "
